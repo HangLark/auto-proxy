@@ -2,21 +2,16 @@
 # mihomo 混合端口（HTTP + SOCKS5 共用 7890）
 # 函数：proxy_on / proxy_off / proxy_auto / proxy_status
 #
-# 注1：状态输出使用 ASCII 标记（[+]/[-]）而非 emoji。
+# 注：状态输出使用 ASCII 标记（[+]/[-]）而非 emoji。
 # Windows PowerShell 5.1 默认控制台代码页常为 GBK(936)，emoji 会乱码。
-#
-# 注2：探测 URL 用 HTTP（而非 HTTPS）。经代理建立 TLS 隧道（CONNECT）较慢，
-# 用 HTTP generate_204 可在 <1s 内完成探测，启动更快更稳。
-#
-# 注3：超时设为 5s（macOS 版为 2s）。Windows 下 curl.exe 经代理偶发较慢，
-# 2s 会误判失败；5s 兼顾速度与可靠性。
 
 $ProxyHost = "127.0.0.1"
 $ProxyPort = "7890"
 $ProxyHttp = "http://${ProxyHost}:${ProxyPort}"
 $ProxySocks = "socks5://${ProxyHost}:${ProxyPort}"
-$ProxyTestUrl = "http://www.gstatic.com/generate_204"
-$ProxyTimeout = 5
+# 探测 URL 与超时与 macOS 版一致
+$ProxyTestUrl = "https://www.google.com/generate_204"
+$ProxyTimeout = 2
 # 本地回环不走代理（与 macOS 版保持一致）
 $NoProxy = "localhost,127.0.0.1,::1"
 

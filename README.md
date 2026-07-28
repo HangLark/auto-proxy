@@ -55,14 +55,11 @@ proxy_status  # 查看当前状态（不发网络请求）
 
 ## 默认配置
 
-| 参数 | macOS | Windows |
-|---|---|---|
-| 代理地址 | `127.0.0.1:7890` | `127.0.0.1:7890` |
-| 测试 URL | `https://www.google.com/generate_204` | `http://www.gstatic.com/generate_204` |
-| 超时时间 | 2s | 5s |
-
-> Windows 默认用 HTTP 探测 URL 与更长超时：经代理建立 TLS 隧道较慢，
-> 改用 HTTP `generate_204` 可在 <1s 内完成探测，5s 超时兼顾偶发慢请求。
+| 参数 | 值 |
+|---|---|
+| 代理地址 | `127.0.0.1:7890`（混合端口） |
+| 测试 URL | `https://www.google.com/generate_204` |
+| 超时时间 | 2s |
 
 如需修改：
 - macOS：编辑 `~/.zsh/proxy.zsh` 顶部的变量
